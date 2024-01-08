@@ -64,6 +64,24 @@ Standard vs. Joins Tables
 * `belongs_to user`
 * `belongs_to inventory`
 
+## `carts`
+| column name     | data type | details                        |
+|-----------------|-----------|--------------------------------|
+| `id`            | integer   | not null, primary key          |
+| `inventory_id`  | integer   | not null, indexed, foreign key |
+| `quantity`      | integer   | not null                       |
+| `user_id`       | integer   | indexed, foreign key, unique   |
+| `session_token` | integer   | not null, indexed, unique      |
+| `created_at`    | datetime  | not null                       |
+| `updated_at`    | datetime  | not null                       |
+
+* index on `inventory_id, unique: true`
+* index on `user_id, unique: true`
+* index on `session_token, unique: true`
+* `belongs_to inventory`
+* `belongs_to user`
+
+
 ## `reviews`
 | column name       | data type | details                        |
 |-------------------|-----------|--------------------------------|
@@ -80,7 +98,7 @@ Standard vs. Joins Tables
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-index on `user_id, unique: true`
-index on `product_id, unique: true`
-`belongs_to user`
-`belongs_to product`
+* index on `user_id, unique: true`
+* index on `product_id, unique: true`
+* `belongs_to user`
+* `belongs_to product`
