@@ -19,6 +19,7 @@ Standard vs. Joins Tables
 * index on `session_token, unique: true`
 * `has_many favorites`
 * `has_many reviews`
+* `has_many products through `
 * `has_one cart`
 
 ## `inventories`
@@ -50,17 +51,17 @@ Standard vs. Joins Tables
 * `has_many reviews`
 
 ## `favorites`
-| column name    | data type | details                        |
-|----------------|-----------|--------------------------------|
-| `id`           | integer   | not null, primary key          |
-| `user_id`      | integer   | not null, indexed, foreign key |
-| `inventory_id` | integer   | not null, indexed, foreign key |
-| `created_at`   | datetime  | not null                       |
-| `updated_at`   | datetime  | not null                       |
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `user_id`    | integer   | not null, indexed, foreign key |
+| `item_id`    | integer   | not null, indexed, foreign key |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
 
-* index on `[:user_id, :inventory_id], unique: true`
+* index on `[:user_id, :item_id], unique: true`
 * `user_id` references `users`
-* `inventory_id` references `inventories`
+* `item_id` references `inventories`
 * `belongs_to user`
 * `belongs_to inventory`
 
@@ -68,16 +69,18 @@ Standard vs. Joins Tables
 | column name     | data type | details                        |
 |-----------------|-----------|--------------------------------|
 | `id`            | integer   | not null, primary key          |
-| `inventory_id`  | integer   | not null, indexed, foreign key |
+| `item_id`       | integer   | not null, indexed, foreign key |
 | `quantity`      | integer   | not null                       |
 | `user_id`       | integer   | indexed, foreign key, unique   |
 | `session_token` | integer   | not null, indexed, unique      |
 | `created_at`    | datetime  | not null                       |
 | `updated_at`    | datetime  | not null                       |
 
-* index on `inventory_id, unique: true`
+* index on `item_id, unique: true`
 * index on `user_id, unique: true`
 * index on `session_token, unique: true`
+* `item_id` references `inventories`
+* `user_id` references `users`
 * `belongs_to inventory`
 * `belongs_to user`
 
@@ -100,5 +103,7 @@ Standard vs. Joins Tables
 
 * index on `user_id, unique: true`
 * index on `product_id, unique: true`
+* `user_id` references `users`
+* `product_id` references `products`
 * `belongs_to user`
 * `belongs_to product`
