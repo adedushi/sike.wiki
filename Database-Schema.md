@@ -21,23 +21,38 @@ Standard vs. Joins Tables
 * `has_many reviews`
 * `has_one cart`
 
-## `stock`
+## `inventories`
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `product_id` | integer   | not null, indexed, foreign key |
 | `size`       | float     | not null                       |
 | `stock`      | integer   | not null                       |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
 
 * index on `product_id, unique: true`
 * index on `session_token, unique: true`
 * `product_id` references `product`
 * `belongs_to product`
 
-
-
-##
+## `products`
+| column name   | data type | details               |
+|---------------|-----------|-----------------------|
+| `id`          | integer   | not null, primary key |
+| `name`        | string    | not null              |
+| `description` | text      | not null              |
+| `price`       | float     | not null              |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
+`has_many inventories`
+`has_many reviews`
 
 ## `favorites`
-
-
+| column name    | data type | details                        |
+|----------------|-----------|--------------------------------|
+| `id`           | integer   | not null, primary key          |
+| `user_id`      | integer   | not null, indexed, foreign key |
+| `inventory_id` | integer   | not null, indexed, foreign key |
+| `created_at`   | datetime  | not null                       |
+| `updated_at`   | datetime  | not null                       |
