@@ -45,8 +45,9 @@ Standard vs. Joins Tables
 | `price`       | float     | not null              |
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
-`has_many inventories`
-`has_many reviews`
+
+* `has_many inventories`
+* `has_many reviews`
 
 ## `favorites`
 | column name    | data type | details                        |
@@ -56,3 +57,11 @@ Standard vs. Joins Tables
 | `inventory_id` | integer   | not null, indexed, foreign key |
 | `created_at`   | datetime  | not null                       |
 | `updated_at`   | datetime  | not null                       |
+
+* index on `[:user_id, :inventory_id], unique: true`
+* `user_id` references `users`
+* `inventory_id` references `inventories`
+* `belongs_to user`
+* `belongs_to inventory`
+
+
