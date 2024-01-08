@@ -64,4 +64,23 @@ Standard vs. Joins Tables
 * `belongs_to user`
 * `belongs_to inventory`
 
+## `reviews`
+| column name       | data type | details                        |
+|-------------------|-----------|--------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `product_id`      | integer   | not null, indexed, foreign key |
+| `rating`          | integer   | not null                       |
+| `review`          | text      | not null                       |
+| `review_title`    | string    |                                |
+| `product_fit`     | string    | not null                       |
+| `product_comfort` | string    | not null                       |
+| `recommended`     | boolean   | not null                       |
+| `user_size`       | float     |                                |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
+index on `user_id, unique: true`
+index on `product_id, unique: true`
+`belongs_to user`
+`belongs_to product`
