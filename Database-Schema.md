@@ -19,10 +19,9 @@ Standard vs. Joins Tables
 * index on `session_token, unique: true`
 * `has_many favorites`
 * `has_many reviews`
-* `has_many products through `
 * `has_one cart`
 
-## `inventories`
+## `options`
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
@@ -47,7 +46,7 @@ Standard vs. Joins Tables
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
 
-* `has_many inventories`
+* `has_many options`
 * `has_many reviews`
 
 ## `favorites`
@@ -55,13 +54,13 @@ Standard vs. Joins Tables
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `user_id`    | integer   | not null, indexed, foreign key |
-| `item_id`    | integer   | not null, indexed, foreign key |
+| `option_id`  | integer   | not null, indexed, foreign key |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 
 * index on `[:user_id, :item_id], unique: true`
 * `user_id` references `users`
-* `item_id` references `inventories`
+* `option_id` references `options`
 * `belongs_to user`
 * `belongs_to inventory`
 
@@ -69,14 +68,14 @@ Standard vs. Joins Tables
 | column name     | data type | details                        |
 |-----------------|-----------|--------------------------------|
 | `id`            | integer   | not null, primary key          |
-| `item_id`       | integer   | not null, indexed, foreign key |
+| `options_id`    | integer   | not null, indexed, foreign key |
 | `quantity`      | integer   | not null                       |
 | `user_id`       | integer   | indexed, foreign key, unique   |
 | `session_token` | integer   | not null, indexed, unique      |
 | `created_at`    | datetime  | not null                       |
 | `updated_at`    | datetime  | not null                       |
 
-* index on `item_id, unique: true`
+* index on `options_id, unique: true`
 * index on `user_id, unique: true`
 * index on `session_token, unique: true`
 * `item_id` references `inventories`
