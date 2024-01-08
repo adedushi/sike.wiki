@@ -2,3 +2,25 @@ Tables
 Names of Columns and data types
 Validations and indices
 Standard vs. Joins Tables
+
+## `users`
+| column name     | data type | details                   |
+|-----------------|-----------|---------------------------|
+| id              | integer   | not null, primary key     |
+| email           | string    | not null, indexed, unique |
+| password_digest | string    | not null                  |
+| session_token   | string    | not null, indexed, unique |
+| first_name      | string    | not null                  |
+| last_name       | string    | not null                  |
+| created_at      | datetime  | not null                  |
+| updated_at      | datetime  | not null                  |
+
+* index on `username, unique: true`
+* index on `email, unique: true`
+* index on `session_token, unique: true`
+* `has_many favorites`
+* `has_many reviews`
+* `has_one cart`
+
+
+
