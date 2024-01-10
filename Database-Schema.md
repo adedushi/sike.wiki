@@ -1,8 +1,3 @@
-Tables
-Names of Columns and data types
-Validations and indices
-Standard vs. Joins Tables
-
 ## `users`
 | column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
