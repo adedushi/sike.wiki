@@ -42,6 +42,7 @@ Standard vs. Joins Tables
 | `name`        | string    | not null              |
 | `description` | text      | not null              |
 | `price`       | float     | not null              |
+| `gender`      | string    | not null              |
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
 
