@@ -1,6 +1,6 @@
 Welcome to the sike wiki!
 
-[Live Link Coming Soon!](https://github.com/adedushi/sike)
+[Live Link Coming Soon!]()
 
 * [MVP List](MVP-List)
 * [Database Schema](Database-Schema)
