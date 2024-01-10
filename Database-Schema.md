@@ -32,7 +32,6 @@ Standard vs. Joins Tables
 | `updated_at` | datetime  | not null                       |
 
 * index on `product_id, unique: true`
-* index on `session_token, unique: true`
 * `product_id` references `product`
 * `belongs_to product`
 
