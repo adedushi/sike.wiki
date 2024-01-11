@@ -66,13 +66,11 @@
 | `options_id`    | integer   | not null, indexed, foreign key |
 | `quantity`      | integer   | not null                       |
 | `user_id`       | integer   | indexed, foreign key, unique   |
-| `session_token` | integer   | not null, indexed, unique      |
 | `created_at`    | datetime  | not null                       |
 | `updated_at`    | datetime  | not null                       |
 
 * index on `options_id, unique: true`
 * index on `user_id, unique: true`
-* index on `session_token, unique: true`
 * `item_id` references `inventories`
 * `user_id` references `users`
 * `belongs_to inventory`
