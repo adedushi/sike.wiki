@@ -1,5 +1,3 @@
-Sample State
-
 ```js
 {
   session: { currentUserId: 1 },
@@ -22,12 +20,14 @@ Sample State
       1: {
         id: 1,
         size: 10.5,
-        stock: 50
+        stock: 50,
+        productId: 1
       },
       2: {
         id: 2,
         size: 9.0,
-        stock: 30
+        stock: 30,
+        productId: 2
       }
     },
     products: {
