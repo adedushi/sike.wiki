@@ -22,7 +22,6 @@ Sike is a clone of e-commerce website [Nike.com](https://www.nike.com/). Nike, w
 ### 6. Reviews (3 days)
 * Users will be able to review products if logged in.
 * The review form will allow for some optional fields, radio button inputs and picture upload functionality.
-* Users will be able to delete reviews they have submitted.
 ### 7. Production README (0.5 days)
 
 # Bonus 
