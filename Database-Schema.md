@@ -31,16 +31,22 @@
 * `belongs_to product`
 
 ## `products`
-| column name   | data type | details               |
-|---------------|-----------|-----------------------|
-| `id`          | integer   | not null, primary key |
-| `name`        | string    | not null              |
-| `description` | text      | not null              |
-| `price`       | float     | not null              |
-| `gender`      | string    | not null              |
-| `created_at`  | datetime  | not null              |
-| `updated_at`  | datetime  | not null              |
+| column name      | data type | details                   |
+|------------------|-----------|---------------------------|
+| `id`             | integer   | not null, primary key     |
+| `name`           | string    | not null                  |
+| `subtitle`       | string    | not null                  |
+| `description`    | text      | not null                  |
+| `list_price`     | float     | not null                  |
+| `sale_price`     | float     |                           |
+| `article_number` | string    | not null, indexed, unique |
+| `division`       | string    | not null                  |
+| `category`       | string    | not null                  |
+| `sub_category`   | string    | not null                  |
+| `created_at`     | datetime  | not null                  |
+| `updated_at`     | datetime  | not null                  |
 
+* index on `article_number, unique: true`
 * `has_many options`
 * `has_many reviews`
 
