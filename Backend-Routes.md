@@ -8,6 +8,7 @@
 ### `users`
 * `POST /api/users` - Create a new user
 * `GET /api/users/:id` - Return a user
+# `GET /api/users/check_email` - Return boolean based on whether the email exists in the database
 
 ### `session`
 * `GET /api/session` - Restore session
