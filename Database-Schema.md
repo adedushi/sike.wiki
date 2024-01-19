@@ -16,20 +16,6 @@
 * `has_many reviews`
 * `has_one cart`
 
-## `options`
-| column name  | data type | details                        |
-|--------------|-----------|--------------------------------|
-| `id`         | integer   | not null, primary key          |
-| `product_id` | integer   | not null, indexed, foreign key |
-| `size`       | float     | not null                       |
-| `stock`      | integer   | not null                       |
-| `created_at` | datetime  | not null                       |
-| `updated_at` | datetime  | not null                       |
-
-* index on `product_id, unique: true`
-* `product_id` references `product`
-* `belongs_to product`
-
 ## `products`
 | column name      | data type | details                   |
 |------------------|-----------|---------------------------|
@@ -47,39 +33,42 @@
 | `updated_at`     | datetime  | not null                  |
 
 * index on `article_number, unique: true`
-* `has_many options`
+* `has_many carts`
 * `has_many reviews`
+* `has_many favorites`
 
 ## `favorites`
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `user_id`    | integer   | not null, indexed, foreign key |
-| `option_id`  | integer   | not null, indexed, foreign key |
+| `product_id` | integer   | not null, indexed, foreign key |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 
 * index on `[:user_id, :item_id], unique: true`
 * `user_id` references `users`
-* `option_id` references `options`
+* `product_id` references `products`
 * `belongs_to user`
 * `belongs_to inventory`
 
 ## `carts`
-| column name     | data type | details                        |
-|-----------------|-----------|--------------------------------|
-| `id`            | integer   | not null, primary key          |
-| `options_id`    | integer   | not null, indexed, foreign key |
-| `quantity`      | integer   | not null                       |
-| `user_id`       | integer   | indexed, foreign key, unique   |
-| `created_at`    | datetime  | not null                       |
-| `updated_at`    | datetime  | not null                       |
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `product_id`  | integer   | not null, indexed, foreign key |
+| `size`        | float     | not null                       |
+| `quantity`    | integer   | not null                       |
+| `user_id`     | integer   | indexed, foreign key, unique   |
+| `checked_out` | boolean   | not null                       |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
 
-* index on `options_id, unique: true`
+* index on `product_id, unique: true`
 * index on `user_id, unique: true`
-* `item_id` references `inventories`
+* `product_id` references `products`
 * `user_id` references `users`
-* `belongs_to inventory`
+* `belongs_to product`
 * `belongs_to user`
 
 
