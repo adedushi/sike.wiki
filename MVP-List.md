@@ -15,18 +15,19 @@ Sike is a clone of e-commerce website [Nike.com](https://www.nike.com/). Nike, w
 * Logged in users will be able to add and remove products from the shopping cart.
 * In the shopping cart, users will be able edit the size or quantity of products.
 * Products can be checked out.
-### 5. Favorites (2 days)
+### 5. Search (2 days)
+* Users will be able to search for products and view a list of products that match the search.
+* Search will work across all text fields.
+### 6. Production README (0.5 days)
+
+# Bonus 
+### Favorites
 * Users will be able to favorite products if logged in.
 * Favorited products will be saved to a user account and viewable.
 * Products will be cartable from the favorites list.
-### 6. Reviews (3 days)
+### Reviews
 * Users will be able to review products if logged in.
 * The review form will allow for some optional fields, radio button inputs and picture upload functionality.
-### 7. Production README (0.5 days)
-
-# Bonus 
-### Search
-* Users will be able to search for products and view a list of products that match the search.
 ### Categories
 * Products will be categorized based on product type, gender, sport, color, size.
 * Category pages will lead to a list of associated products.
