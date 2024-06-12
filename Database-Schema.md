@@ -63,7 +63,7 @@
 | `product_id`  | integer   | not null, indexed, foreign key |
 | `size`        | string    | not null                       |
 | `quantity`    | integer   | not null                       |
-| `user_id`     | integer   | indexed, foreign key, unique   |
+| `user_id`     | integer   | not null, indexed, foreign key |
 | `checked_out` | boolean   | not null                       |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  | not null                       |
