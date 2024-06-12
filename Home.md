@@ -1,6 +1,6 @@
-Welcome to the sike wiki!
+# Welcome to the Sike Wiki!
 
-[Sike  - Live Link!](https://sike-73tj.onrender.com/)
+[Sike](https://sike-73tj.onrender.com/) - Live Link!
 
 * [MVP List](MVP-List)
 * [Database Schema](Database-Schema)
