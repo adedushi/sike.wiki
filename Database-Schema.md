@@ -14,7 +14,9 @@
 * index on `session_token, unique: true`
 * `has_many favorites`
 * `has_many reviews`
-* `has_one cart`
+* `has_many orders`
+* `has_many order_items`
+* `has_many cart_items`
 
 ## `products`
 | column name      | data type | details                   |
@@ -33,9 +35,11 @@
 | `updated_at`     | datetime  | not null                  |
 
 * index on `article_number, unique: true`
-* `has_many carts`
+* `has_many cart_items`
+* `has_many order_items`
 * `has_many reviews`
 * `has_many favorites`
+* `has_many_attached photos`
 
 ## `favorites`
 | column name  | data type | details                        |
@@ -50,9 +54,9 @@
 * `user_id` references `users`
 * `product_id` references `products`
 * `belongs_to user`
-* `belongs_to inventory`
+* `belongs_to product`
 
-## `carts`
+## `cart_items`
 | column name   | data type | details                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, primary key          |
@@ -84,7 +88,7 @@
 | `product_fit`     | string    | not null                       |
 | `product_comfort` | string    | not null                       |
 | `recommended`     | boolean   | not null                       |
-| `user_size`       | float     |                                |
+| `user_size`       | string    |                                |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
