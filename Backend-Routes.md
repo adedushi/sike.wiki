@@ -19,15 +19,24 @@
 * `GET /api/products` - Return all products to apply filters
 * `GET /api/products/:id` - Return a product
 
+### `cart_items`
+* `GET /api/cart_items` - Return a cart with products
+* `GET /api/cart_items/:id` - Return a product in cart
+* `POST /api/cart_items` - Add a product to cart
+* `PATCH /api/cart_items/:id` - Update quantity or size of a product in cart
+* `PATCH /api/cart_items/checkout` - Remove all products from a user's cart after checkout
+* `DELETE /api/cart_items/:id` - Remove a product from cart
+
+### `orders`
+* `GET /api/orders/:id` - Return an order
+* `POST /api/orders` - Create a new order
+
+### `order_items`
+* `GET /api/order_items` - Return all products a user has ordered
+
 ### `favorites`
 * `POST /api/favorites` - Favorite a product
 * `DELETE /api/likes/:id` - Remove a favorite
-
-### `carts`
-* `GET /api/carts` - Return a cart with products
-* `POST /api/carts` - Create a new cart
-* `PATCH /api/carts` - Update cart quantity or size
-* `DELETE /api/carts` - Delete an existing cart
 
 ### `reviews`
 * `POST /api/reviews` - Create a new review
