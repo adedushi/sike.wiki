@@ -41,6 +41,23 @@
 * `has_many favorites`
 * `has_many_attached photos`
 
+## `orders`
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `user_id`    | integer   | not null, indexed, foreign key |
+| `subtotal`   | float     | not null                       |
+| `shipping`   | float     | not null                       |
+| `total`      | float     | not null                       |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
+
+* index on `user_id, unique: true`
+* `user_id` references `users`
+* `belongs_to user`
+* `has_many order_items`
+
+
 ## `favorites`
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
