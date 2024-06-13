@@ -57,6 +57,24 @@
 * `belongs_to user`
 * `has_many order_items`
 
+## `order_items`
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `order_id`   | integer   | not null, indexed, foreign key |
+| `product_id` | integer   | not null, indexed, foreign key |
+| `size`       | string    | not null                       |
+| `quantity`   | integer   | not null                       |
+| `price`      | float     | not null                       |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
+
+* index on `order_id, unique: true`
+* index on `product_id, unique: true`
+* `order_id` references `orders`
+* `product_id` references `products`
+* `belongs_to order`
+* `belongs_to product`
 
 ## `favorites`
 | column name  | data type | details                        |
@@ -67,7 +85,7 @@
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 
-* index on `[:user_id, :item_id], unique: true`
+* index on `[:user_id, :product_id], unique: true`
 * `user_id` references `users`
 * `product_id` references `products`
 * `belongs_to user`
