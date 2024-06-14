@@ -2,22 +2,65 @@
 
  * `/`
    * `NavBar`
-   * `Splash`
-   * `ProductList`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
+   * `HomePage`
+     * `CampaignDisplay`
+     * `ProductCarousel`
+   * `Footer`
  * `/login`
    * `SessionForm`
  * `/join`
    * `SessionForm`
- * `/product/:productId`
+ * `/products`
    * `NavBar`
-   * `ProductShow`
-     * `ProductOptions`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
+   * `ProductIndex`
+   * `Footer`
+ * `/products/:productId`
+   * `NavBar`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
+   * `ProductDisplay`
    * `ReviewIndex`
      * `ReviewIndexItem`
- * `/favorites`
-   * `NavBar`
-   * `ProductList`
+   * `Footer`
  * `/cart`
    * `NavBar`
-   * `CartList`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
    * `FavoritesList`
+   * `Footer`
+ * `/checkout-success`
+   * `NavBar`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
+   * `CheckoutSuccess`
+   * `Footer`
+ * `/orders`
+   * `NavBar`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
+   * `OrderItem`
+   * `Footer`
+ * `/orders/:orderId`
+   * `NavBar`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
+   * `Order`
+   * `Footer`
+ * `/favorites`
+   * `NavBar`
+     * `TopBar`
+       * `ProfileButton`
+     * `MiniCart`
+   * `ProductList`
+   * `Footer`
